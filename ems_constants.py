@@ -42,9 +42,8 @@ ACO_MAX_ITERATIONS = 30
 ACO_NO_IMPROVE_PATIENCE = 8
 
 # Memetische Hybridisierung (GA/ACO + kurze lokale Suche auf dem jeweils
-# besten Individuum/der besten Ameise je Generation/Iteration): verbreiteter
-# Ansatz, aber kein garantierter Gewinn (in Schjoelberg et al., GECCO 2023, war
-# der reine GA das beste der verglichenen Verfahren). max_iter bewusst klein gehalten, da dieser Schritt in jeder
+# besten Individuum/der besten Ameise je Generation/Iteration): kein garantierter
+# Gewinn. max_iter bewusst klein gehalten, da dieser Schritt in jeder
 # Generation/Iteration erneut ausgefuehrt wird.
 GA_MEMETIC_POLISH_STEPS = 3
 ACO_MEMETIC_POLISH_STEPS = 3

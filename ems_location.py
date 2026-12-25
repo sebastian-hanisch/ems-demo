@@ -66,8 +66,9 @@ def hqm_objective(server_indices, candidate_sites, demand_positions, demand_weig
     Standortwahl - der Term war für JEDE Konfiguration exakt identisch und
     hatte dadurch keinerlei Einfluss auf das Suchergebnis (eine additive
     Konstante ändert kein Minimierungsproblem). Blanks Dissertation
-    (Kapitel 2.2.2/4.1, AELP-Kennzahl) bestätigt das sogar explizit als
-    Spezialfall bei vollem Backup - ihre eigene Verlust-Kennzahl ist nur
+    (Kapitel 2.2.2/4.1, AELP-Kennzahl) hält fest, dass die Verlustwahr-
+    scheinlichkeit bei vollem Backup die Wahrscheinlichkeit ist, dass alle
+    Fahrzeuge belegt sind - ihre eigene Verlust-Kennzahl ist nur
     deshalb ein wirksamer Optimierungshebel, weil sie mit BEGRENZTEN
     Präferenzlisten (Districting/Backup-Level) arbeitet, was diese Demo
     bewusst nicht implementiert."""

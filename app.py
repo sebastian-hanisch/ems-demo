@@ -136,13 +136,13 @@ with preset_col1:
     st.button(
         "🌙 Ruhige Nachtschicht", width="stretch",
         on_click=apply_preset, args=(4, 10, 12, 2, 0.5, 42, 0.5, 0.25, 4.0),
-        help="Niedrige Auslastung - ein Fahrzeug ist meist frei: die naive Selbsteinschätzung liegt nur etwa 16 % neben der realen Reaktionszeit.",
+        help="Niedrige Auslastung: in diesem Beispiel liegt die reale Reaktionszeit der naiven Wahl etwa 16 % über ihrer Selbsteinschätzung.",
     )
 with preset_col2:
     st.button(
         "🔥 Stoßzeit", width="stretch",
         on_click=apply_preset, args=(4, 10, 12, 2, 0.5, 42, 0.5, 0.75, 4.0),
-        help="Hohe Auslastung - Fahrzeuge sind oft beschäftigt: die naive Selbsteinschätzung liegt etwa 45 % neben der realen Reaktionszeit.",
+        help="Hohe Auslastung: in diesem Beispiel liegt die reale Reaktionszeit der naiven Wahl etwa 45 % über ihrer Selbsteinschätzung.",
     )
 with preset_col3:
     st.button(
@@ -173,7 +173,9 @@ with st.sidebar:
     st.markdown("**Betrieb**")
     service_time = st.slider(
         "Mittlere Einsatzdauer (Stunden)", *bounds("service_time_slider"), step=0.1, key="service_time_slider",
-        help="Zeit, die ein Fahrzeug je Einsatz gebunden ist (Anfahrt, Vor-Ort-Versorgung, Transport, Rüstzeit).",
+        help="Zeit, die ein Fahrzeug je Einsatz gebunden ist (Anfahrt, Vor-Ort-Versorgung, Transport, Rüstzeit). Weil die Ziel-Auslastung fest ist, "
+             "ändern sich Anruf- und Bedienrate im selben Verhältnis: gewählte Standorte, Reaktionszeit, Abdeckung und Verlustwahrscheinlichkeit bleiben gleich, "
+             "nur die Zahlenwerte der Zielgröße (Suchverläufe und Verfahrensvergleich) ändern sich.",
     )
     utilization = st.slider(
         "Ziel-Systemauslastung", *bounds("utilization_slider"), step=0.05, key="utilization_slider",
@@ -269,27 +271,27 @@ with st.expander("🧬 Metaheuristik-Vergleich: Genetischer Algorithmus vs. Ant-
     st.markdown(
         """
 Neben der lokalen Suche oben implementiert diese Demo zwei weitere Verfahren, die Blank
-(Dissertation, Kapitel 6 und 7.1) für dieselbe Aufgabenstellung explizit miteinander vergleicht: einen
-**genetischen Algorithmus (GA)** und **Ant-Colony-Optimization (ACO)** - beide angewandt auf
-dieselbe HQM-Zielgröße wie die lokale Suche, aber ohne deren Startpunkt (naive Lösung) zu kennen.
-Blank kommt in eigenen Experimenten zu einem klaren Ergebnis (Kapitel 7.1.2, S. 168f. der Dissertation):
+(Dissertation, Kapitel 6 und 7.1) miteinander vergleicht: einen **genetischen Algorithmus (GA)** und
+**Ant-Colony-Optimization (ACO)** - hier beide angewandt auf dieselbe HQM-Zielgröße wie die lokale
+Suche, aber ohne deren Startpunkt (naive Lösung) zu kennen. Blank vergleicht sie an einer anderen
+Aufgabe: an seinem Zielprogrammierungs-Modell mit fünf Kennzahlen auf einem künstlichen Gebiet
+(50 Nachfragepunkte, 40 Kandidaten, 5 Fahrzeuge). Dort kommt er zu diesem Ergebnis (Kapitel 7.1.2,
+S. 168f. der Dissertation):
 
 > *"the ACO performs better than the GA in the proposed experimental setting"* - die ACO reagiert
 > robuster auf die Parameterwahl und wird deshalb für den Rest der Arbeit als alleinige
 > Optimierungstechnik verwendet.
 
-Blank betont dabei selbst, dass ein GA-vs-ACO-Vergleich stark vom konkreten Anwendungsfall abhängt
-- und die breitere Literatur deutet in dieselbe Richtung: IANNONI, MORABITO UND SAYDAM (2008) kombinieren das
-Hypercube-Modell umgekehrt mit einem GA (von Blank in seinem Literaturüberblick aufgeführt), und in einer
-Vergleichsstudie zur Ambulanz-Allokation (SCHJØLBERG ET AL., GECCO 2023, Oslo/Akershus; verglichen wurden GA,
-stochastische lokale Suche und ein memetischer Algorithmus) schnitt der **GA am besten** ab. Es gibt also
-keinen universellen Sieger - mit dem Button unten lässt sich das eigene Szenario direkt selbst
-nachvollziehen, inklusive Rechenzeit (Blank wägt neben der Lösungsgüte auch die Rechenzeit ab, S. 169).
+Blank betont dabei selbst, dass ein GA-vs-ACO-Vergleich bei anderen Einstellungen anders ausgehen kann.
+In seinem Literaturüberblick steht auch die umgekehrte Wahl: IANNONI, MORABITO UND SAYDAM (2008)
+kombinieren das Hypercube-Modell mit einem GA (zitiert nach Blank). Der Button unten vergleicht beide
+Verfahren am eigenen Szenario an der Zielgröße dieser Demo, inklusive Rechenzeit (Blank wägt neben der
+Lösungsgüte auch die Rechenzeit ab, S. 169); Blanks Ergebnis lässt sich damit nicht nachprüfen.
 
 Beide Verfahren sind hier zusätzlich **memetisch hybridisiert**: das jeweils beste Individuum
 bzw. die beste Ameise wird je Generation/Iteration mit ein paar Schritten lokaler Suche
-nachpoliert - eine Erweiterung dieser Demo, die Blank nicht verwendet. Ob sie hilft, ist nicht garantiert
-(in der GECCO-2023-Studie lag der reine GA vor dem memetischen Algorithmus) und lässt sich über den Button am eigenen Szenario prüfen.
+nachpoliert - eine Erweiterung dieser Demo. Ob sie hilft, ist nicht garantiert und in dieser Demo
+nicht gemessen.
 """
     )
     run_comparison = st.button("🧬 Vergleich berechnen (bei vielen Fahrzeugen ca. 1-2 Sekunden)")
@@ -369,18 +371,28 @@ schrittweise durch Pheromon-Werte je Kandidat entstehen, die nach jeder Iteratio
 der Lösungsgüte verstärkt bzw. verdunstet werden. Beide sind unabhängig von der lokalen Suche
 und kennen deren Startpunkt nicht - beide sind aber **memetisch hybridisiert**: das jeweils
 beste Individuum bzw. die beste Ameise wird je Generation/Iteration mit ein paar Schritten
-lokaler Suche nachpoliert, bevor Selektion bzw. Pheromon-Update darauf aufbauen. Das ist ein verbreiteter
-Ansatz, aber kein garantierter Gewinn: in der Ambulanz-Vergleichsstudie (SCHJØLBERG ET AL., GECCO 2023) war der
-reine GA das beste der verglichenen Verfahren.
+lokaler Suche nachpoliert, bevor Selektion bzw. Pheromon-Update darauf aufbauen. Ein Gewinn ist damit
+nicht garantiert.
 
-**Warum die naive Einschätzung mit der Auslastung immer schlechter wird:** Bei niedriger
-Auslastung ist fast immer ein Fahrzeug frei - das nächstgelegene antwortet meist, die naive
-Selbsteinschätzung liegt nah an der Realität. Bei hoher Auslastung ist das nächstgelegene
-Fahrzeug häufiger beschäftigt, entferntere Fahrzeuge übernehmen spürbar mehr Einsätze als ein
-kongestionsblindes Modell annimmt - das lässt sich mit dem Auslastungs-Regler direkt
-nachvollziehen. Die HQM-bewusste Wahl ist dagegen schon bei niedriger Auslastung besser, weil
-sie die erwartete Entfernung selbst minimiert, die Greedy-MCLP-Wahl aber nur die Abdeckung
-innerhalb der Zeitschwelle; der Abstand in der Abdeckung wächst mit der Auslastung.
+**Warum die naive Einschätzung mit der Auslastung schlechter wird:** Je höher die Auslastung,
+desto öfter ist das nächstgelegene Fahrzeug beschäftigt, und entferntere Fahrzeuge übernehmen
+mehr Einsätze, als ein kongestionsblindes Modell annimmt. Gemessen an 200 Zufallsgebieten (siehe
+unten) liegt die wahre Reaktionszeit der Greedy-Wahl bei Auslastung 0,25 / 0,5 / 0,75 im Median
+36 / 67 / 88 % über ihrer Selbsteinschätzung; mit dem Auslastungs-Regler lässt sich das am eigenen
+Szenario nachvollziehen.
+
+**Was der Unterschied zwischen beiden Spalten misst:** Er mischt zwei Dinge. Die Greedy-Wahl
+ignoriert die Belegung, und sie maximiert die Abdeckung innerhalb der Zeitschwelle, nicht die
+Entfernung. Über 200 Zufallsgebiete (4 Fahrzeuge, 10 Kandidaten, 12 Nachfragepunkte,
+2 Schwerpunkte, Konzentration 0,5, Zeitschwelle 4,0; Auslastung 0,25 / 0,5 / 0,75):
+
+- Die gewichtete erwartete Distanz der HQM-Suche liegt im Median 14 / 14 / 15 % unter der der
+  Greedy-Wahl.
+- Vergleicht man den besten aller 210 Pläne (mit Belegung) mit dem Plan, der ohne Belegung die
+  Entfernung zum nächsten Fahrzeug minimiert, sind es im Median 1,4 / 5,1 / 7,8 %. So viel
+  bringt es allein, die Belegung mitzurechnen.
+- In der Abdeckung liegt die HQM-Wahl nicht immer vorn: in 59 / 42 / 30 der 200 Gebiete ist sie
+  schlechter als die Greedy-Wahl (Median des Unterschieds +1,9 / +4,0 / +4,3 Prozentpunkte).
 
 **In echten Projekten** kämen meist weitere Aspekte dazu (mehrtägige Nachfrageszenarien,
 mehrere gewichtete Zielgrößen, Backup-Fahrzeugtypen, echte Straßennetze statt Luftlinie) -
