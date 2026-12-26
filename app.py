@@ -130,6 +130,17 @@ Erreichbarkeit exakt berechnet. Angeregt durch die Dissertation von Felix Blank
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/rettungswachen-planen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Rettungswagen warten an festen Plätzen, den Wachen. Wer für jeden Ort nur den Weg zur nächsten Wache misst, setzt voraus, dass dort immer ein Wagen frei ist. Ist er im Einsatz, fährt ein Wagen von weiter her. Diese Demo rechnet deshalb jede Lage durch, also welche Wagen frei sind und welche unterwegs, und wie oft diese Lage vorkommt. Sie vergleicht einen Plan, der möglichst viele Notrufe innerhalb einer Zeitgrenze abdeckt, mit einem Plan, der nach dieser Rechnung den durchschnittlichen Weg verkürzt. Gebiet und Zahlen sind erfunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/rettungswachen-planen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 st.caption("🎯 Schnellstart – ein Beispielszenario laden:")
 preset_col1, preset_col2, preset_col3 = st.columns(3)
 with preset_col1:
@@ -403,6 +414,28 @@ Markov-Kette und Standortsuche bleibt aber dasselbe.
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/rettungswachen-planen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind mögliche Standorte, Nachfragepunkte mit ihren Anrufraten $\lambda_j$, die Zahl $N$ der Fahrzeuge und die Bedienrate $\mu$. Gesucht ist die Auswahl $S$ von $N$ Standorten mit der kleinsten anrufgewichteten erwarteten Distanz der bedienten Notrufe.
+
+| Symbol | Bedeutung |
+|---|---|
+| $N$, $n$ | Zahl der Fahrzeuge, ein Fahrzeug (oder sein Standort) |
+| $j$, $\lambda_j$, $\lambda$ | Nachfragepunkt, seine Anrufrate, Summe aller Anrufraten |
+| $\mu$ | Bedienrate, der Kehrwert der mittleren Einsatzdauer |
+| $b$, $b_n$, $e_n$ | Zustand, 1 wenn Fahrzeug $n$ beschäftigt ist, Einheitsvektor für Fahrzeug $n$ |
+| $Q$, $\pi$ | Übergangsraten der Markov-Kette, stationäre Verteilung |
+| $\rho_n$ | Anteil der Zeit, in dem Fahrzeug $n$ beschäftigt ist |
+| $f_{n,j}$ | Wahrscheinlichkeit, dass Fahrzeug $n$ einen Notruf von $j$ übernimmt |
+| $d(n,j)$ | Entfernung zwischen Standort $n$ und Nachfragepunkt $j$ |
+| $P_{loss}$, $B$ | Anteil verlorener Notrufe, Erlang-B-Formel |
+| $S$ | gewählte Standorte |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/rettungswachen-planen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Systemzustand.** Bei $N$ Fahrzeugen ist der Systemzustand ein Binärvektor
